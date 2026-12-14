@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #003b25, #00150e);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            font-size: clamp(35px, 8vw, 85px);
+            text-align: center;
+            text-shadow:
+                0 0 10px gold,
+                0 0 25px gold,
+                0 0 50px orange;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px gold;
+            }
+            to {
+                text-shadow: 0 0 35px gold, 0 0 60px orange;
+            }
+        }
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: white;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎄 MERRY CHRISTMAS 🎄</h1>
+
+    <script>
+        for (let i = 0; i < 60; i++) {
+            const snow = document.createElement("div");
+            snow.className = "snow";
+            snow.textContent = "❄";
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = (3 + Math.random() * 7) + "s";
+            snow.style.animationDelay = Math.random() * 5 + "s";
+            snow.style.fontSize = (10 + Math.random() * 20) + "px";
+            document.body.appendChild(snow);
+        }
+    </script>
+</body>
+</html>
